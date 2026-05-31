@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FlightGo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+        <div class="p"><h1>FlightGo</h1></div>   
+    </div>
+    
+  </header>
+
+ <main>
+    <section>
+        <h1 class="fh1">Оплата прошла успешна!</h1>
+        <img  src="gg.jpg" alt="">
+    </section>
+
+
+
+ </main>
+
+  <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>сайт</h3>
+                <p>© 2026 Все права защищены</p>
+            </div>
+            <div class="footer-section">
+                <h3>Техподдержка</h3>
+                <p>номер телефона: +79858284572</p>
+                <p>юз тг: @Roytalex</p>
+             </div>
+            <div class="footer-section">
+                <h3>Друзья FlightGo</h3>
+                <a href="https://www.aeroflot.ru/ru-ru/?utm_referrer=https%3A%2F%2Fyandex.ru%2F">Аэрофлот</a>
+
+                
+            </div>
+        </div>
+    </footer>
+
+  <script src="app.js"></script>
+  <script>
+(function() {
+    // ========== НАСТРОЙКИ ==========
+    const PLANE_COUNT = 20;
+    const MAX_SPEED_X = 110;
+    const MIN_SPEED_X = 40;
+    const MAX_SPEED_Y = 55;
+    const MIN_SPEED_Y = 15;
+    const MIN_SCALE = 0.45;
+    const MAX_SCALE = 0.85;
+    const EDGE_OFFSET = 250;
+    
+    // Цвета (тёмные, контрастные)
+    const BODY_COLOR = '#1F4A6E';
+    const WING_COLOR = '#D4E8F7';
+    const STROKE_COLOR = '#0A2A3B';
+    const WINDOW_COLOR = '#FFE0A3';
+    // =================================
+
+    // 1. Создаём canvas и вставляем первым в body (чтобы быть под всем)
+    const canvas = document.createElement('canvas');
+    canvas.id = 'bg-airplane-canvas';
+    
+    // Важные стили: фиксированное позиционирование, низкий z-index, прозрачный фон
+    canvas.style.position = 'fixed';
+    canvas.style.top = '0';
+    canvas.style.left = '0';
+    canvas.style.width = '100%';
+    canvas.style.height = '100%';
+    canvas.style.display = 'block';
+    canvas.style.pointerEvents = 'none';
+    canvas.style.zIndex = '0';           // не -1, а 0, чтобы быть под контентом с z-index > 0
+    canvas.style.background = 'transparent';
+    
+    // Вставляем canvas самым первым в body, чтобы он точно был под всем
+    document.body.insertBefore(canvas, document.body.firstChild);
+    
+    // 2. Всем прямым детям body (кроме canvas) даём position: relative и z-index выше, чем у canvas
+    //    Это гарантирует, что контент будет поверх самолётов
+    for (let child of document.body.children) {
+        if (child !== canvas) {
+            const computed = window.getComputedStyle(child);
+            if (computed.position === 'static') {
+                child.style.position = 'relative';
+            }
+            child.style.zIndex = '1';
+        }
+    }
+    
+    const ctx = canvas.getContext('2d');
+    let planes = [];
+    let animationId = null;
+    let lastTimestamp = null;
+    
+    // Отрисовка самолёта
+    function drawPlane(ctx, x, y, angle, scale) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+        ctx.scale(scale, scale);
+        
+        ctx.shadowColor = 'rgba(0,0,0,0.4)';
+        ctx.shadowBlur = 5;
+        ctx.shadowOffsetX = 1;
+        ctx.shadowOffsetY = 1;
+        
+        // Фюзеляж
+        ctx.beginPath();
+        ctx.moveTo(20, 0);
+        ctx.quadraticCurveTo(12, -5, 3, -3.5);
+        ctx.lineTo(-12, -2);
+        ctx.lineTo(-18, 0);
+        ctx.lineTo(-12, 2);
+        ctx.lineTo(3, 3.5);
+        ctx.quadraticCurveTo(12, 5, 20, 0);
+        ctx.closePath();
+        ctx.fillStyle = BODY_COLOR;
+        ctx.fill();
+        ctx.strokeStyle = STROKE_COLOR;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        
+        // Крылья
+        ctx.beginPath();
+        ctx.moveTo(5, -2.5);
+        ctx.lineTo(-3, -12);
+        ctx.lineTo(-11, -10);
+        ctx.lineTo(-5, -2.5);
+        ctx.fillStyle = WING_COLOR;
+        ctx.fill();
+        ctx.stroke();
+        
+        ctx.beginPath();
+        ctx.moveTo(5, 2.5);
+        ctx.lineTo(-3, 12);
+        ctx.lineTo(-11, 10);
+        ctx.lineTo(-5, 2.5);
+        ctx.fill();
+        ctx.stroke();
+        
+        // Хвост
+        ctx.beginPath();
+        ctx.moveTo(-14, -1);
+        ctx.lineTo(-20, -6);
+        ctx.lineTo(-16, -1);
+        ctx.fillStyle = BODY_COLOR;
+        ctx.fill();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(-14, 1);
+        ctx.lineTo(-20, 6);
+        ctx.lineTo(-16, 1);
+        ctx.fill();
+        ctx.stroke();
+        
+        ctx.beginPath();
+        ctx.moveTo(-15, -1);
+        ctx.lineTo(-19, -7);
+        ctx.lineTo(-12, -1.5);
+        ctx.fill();
+        ctx.stroke();
+        
+        // Окна
+        ctx.fillStyle = WINDOW_COLOR;
+        for (let i = -2; i <= 12; i += 4) {
+            ctx.beginPath();
+            ctx.arc(i, -0.7, 1.0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(i, 0.7, 1.0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+        }
+        
+        // Двигатель
+        ctx.fillStyle = '#b57a47';
+        ctx.beginPath();
+        ctx.ellipse(20, 0, 2, 3, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#d4945c';
+        ctx.beginPath();
+        ctx.ellipse(22, 0, 1.2, 2, 0, 0, Math.PI * 2);
+        ctx.fill();
+        
+        ctx.shadowColor = 'transparent';
+        ctx.restore();
+    }
+    
+    function initPlanes(width, height) {
+        const arr = [];
+        for (let i = 0; i < PLANE_COUNT; i++) {
+            const x = Math.random() * (width + EDGE_OFFSET * 2) - EDGE_OFFSET;
+            const y = Math.random() * (height + EDGE_OFFSET * 2) - EDGE_OFFSET;
+            let vx = (Math.random() * (MAX_SPEED_X - MIN_SPEED_X) + MIN_SPEED_X) * (Math.random() > 0.5 ? 1 : -1);
+            let vy = (Math.random() * (MAX_SPEED_Y - MIN_SPEED_Y) + MIN_SPEED_Y) * (Math.random() > 0.5 ? 1 : -1);
+            if (Math.abs(vx) < MIN_SPEED_X) vx = vx > 0 ? MIN_SPEED_X : -MIN_SPEED_X;
+            if (Math.abs(vy) < MIN_SPEED_Y) vy = vy > 0 ? MIN_SPEED_Y : -MIN_SPEED_Y;
+            const scale = MIN_SCALE + Math.random() * (MAX_SCALE - MIN_SCALE);
+            arr.push({ x, y, vx, vy, scale });
+        }
+        return arr;
+    }
+    
+    function updatePlanes(deltaSec, w, h) {
+        for (let p of planes) {
+            p.x += p.vx * deltaSec;
+            p.y += p.vy * deltaSec;
+            if (p.x < -EDGE_OFFSET) p.x = w + EDGE_OFFSET;
+            if (p.x > w + EDGE_OFFSET) p.x = -EDGE_OFFSET;
+            if (p.y < -EDGE_OFFSET) p.y = h + EDGE_OFFSET;
+            if (p.y > h + EDGE_OFFSET) p.y = -EDGE_OFFSET;
+        }
+    }
+    
+    function drawAll() {
+        const w = canvas.width;
+        const h = canvas.height;
+        if (w === 0 || h === 0) return;
+        ctx.clearRect(0, 0, w, h);
+        for (let p of planes) {
+            const angle = Math.atan2(p.vy, p.vx);
+            drawPlane(ctx, p.x, p.y, angle, p.scale);
+        }
+    }
+    
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        planes = initPlanes(canvas.width, canvas.height);
+        drawAll();
+    }
+    
+    function animate(nowMs) {
+        if (!lastTimestamp) {
+            lastTimestamp = nowMs;
+            requestAnimationFrame(animate);
+            return;
+        }
+        let delta = Math.min(0.05, (nowMs - lastTimestamp) / 1000);
+        if (delta <= 0) {
+            lastTimestamp = nowMs;
+            requestAnimationFrame(animate);
+            return;
+        }
+        lastTimestamp = nowMs;
+        const w = canvas.width;
+        const h = canvas.height;
+        if (w > 0 && h > 0) {
+            updatePlanes(delta, w, h);
+            drawAll();
+        }
+        animationId = requestAnimationFrame(animate);
+    }
+    
+    function start() {
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        animationId = requestAnimationFrame(animate);
+    }
+    
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', start);
+    } else {
+        start();
+    }
+})();
+</script>
+</body>
+
+</html>

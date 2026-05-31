@@ -1,0 +1,704 @@
+
+
+
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FlightGo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+       
+        <div class="p"><h1>FlightGo</h1></div>
+         <div class="container">
+        <a href="otel.html" class="but">Отели</a>
+        <a href="avia.html" class="but">авиабилеты</a>
+        <a href="transport.html" class="but">транспорт</a>
+        <a href="index2.html" class="but">Главная страница</a>
+        <a href="novost.html" class="but">Новости</a>
+        <a href="rgd.html" class="but">РЖД билеты</a>
+        <a href="pogod.html" class="but">Погода</a>
+        </div> 
+             
+    </div>
+    
+  </header>
+
+ <main>
+     <div class="hero-search">
+    <div class="container">
+        <div class="search-card">
+            <div class="trip-type" id="tripTypeGroup">
+                <label class="trip-option active"><input type="radio" name="trip" value="round" checked> Туда-обратно</label>
+                <label class="trip-option"><input type="radio" name="trip" value="oneway"> В одну сторону</label>
+            </div>
+            <div class="flight-form">
+                <div class="form-group" style="flex:1.2">
+                    <label>Откуда</label>
+                    <div class="input-wrapper"><i class="fas fa-map-marker-alt"></i><input type="text" id="fromInput" placeholder="Город" value="Москва" autocomplete="off"></div>
+                    <div id="fromAutocomplete" class="autocomplete-list"></div>
+                </div>
+                <div class="form-group" style="flex:0.1"><div class="swap-btn" id="swapCities"><i class="fas fa-exchange-alt"></i></div></div>
+                <div class="form-group" style="flex:1.2">
+                    <label>Куда</label>
+                    <div class="input-wrapper"><i class="fas fa-location-dot"></i><input type="text" id="toInput" placeholder="Город" value="Стамбул" autocomplete="off"></div>
+                    <div id="toAutocomplete" class="autocomplete-list"></div>
+                </div>
+                <div class="form-group"><label>Туда</label><div class="input-wrapper"><i class="fas fa-calendar-alt"></i><input type="date" id="departDate"></div></div>
+                <div class="form-group" id="returnGroup"><label>Обратно</label><div class="input-wrapper"><i class="fas fa-calendar-week"></i><input type="date" id="returnDate"></div></div>
+                <div class="form-group"><label>Пассажиры</label><div class="input-wrapper"><i class="fas fa-user-friends"></i><input type="number" id="passengers" min="1" max="9" value="1"></div></div>
+                <div class="form-group"><label>Класс</label><div class="input-wrapper"><i class="fas fa-chair"></i><select id="cabinClass"><option value="economy">Эконом</option><option value="business">Бизнес</option><option value="first">Первый</option></select></div></div>
+                <button class="search-btn" id="searchMainBtn"><i class="fas fa-search"></i> Найти билеты</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="hotels-section">
+    <h2 class="section-title">Популярные направления</h2>
+    <div class="hotels-grid">
+        
+        
+        <div class="hotel-card">
+            <div class="hotel-image">
+                <img src="hi.png" alt="Лондон">
+                <span class="hotel-rating">⭐ 5.0</span>
+            </div>
+            <div class="hotel-info">
+                <h3>Москва → Лондон</h3>
+                <p class="hotel-location">📍LGW</p>
+                <div class="hotel-features">
+                    <span>🔑Эконном</span>
+                    <span>🍽 Питание</span>
+                </div>
+                <div class="recipe__actions">
+                            <div class="like-wrap">
+                                <button class="like"></button>
+                                <span class="like__count">505</span>
+                            </div>
+                </div>
+                <div class="hotel-price">
+                    <span class="price-old">56 500 ₽</span>
+                    <span class="price-current">43 990 ₽</span>
+                    <span class="price-per-night">/4 часа 43 минуты в полете</span>
+                </div>
+                <a href="oplata.html" class="hotel-btn">Купить билет</a>
+            </div>
+        </div>
+        
+        
+        <div class="hotel-card">
+            <div class="hotel-image">
+                <img src="nf.png" alt="Нью Йорк">
+                <span class="hotel-rating">⭐ 4.75</span>
+            </div>
+            <div class="hotel-info">
+                <h3>Москва → Нью-Йорк</h3>
+                <p class="hotel-location">📍JFK</p>
+                <div class="hotel-features">
+                    <span>🔑Бизнес</span>
+                    <span>🍸Бар</span>
+                    <span>🍽Питание</span>
+                </div>
+                <div class="recipe__actions">
+                            <div class="like-wrap">
+                                <button class="like"></button>
+                                <span class="like__count">708</span>
+                            </div>
+                </div>
+                <div class="hotel-price">
+                    <span class="price-old">500 400 ₽</span>
+                    <span class="price-current">470 890₽</span>
+                    <span class="price-per-night">/ 11 часов 49 минут в полете</span>
+                </div>
+                <a href="oplata.html" class="hotel-btn">Купить билет</a>
+            </div>
+        </div>
+        
+        
+        <div class="hotel-card">
+            <div class="hotel-image">
+                <img src="ll.png" alt="City Hotel">
+                <span class="hotel-rating">⭐ 4.9</span>
+            </div>
+            <div class="hotel-info">
+                <h3>Москва → Париж</h3>
+                <p class="hotel-location">📍CDG</p>
+                <div class="hotel-features">
+                    <span>🔑Эконном</span>
+                    <span>🍽 Питание</span>
+                </div>
+                <div class="recipe__actions">
+                            <div class="like-wrap">
+                                <button class="like"></button>
+                                <span class="like__count">1095</span>
+                            </div>
+                </div>
+                <div class="hotel-price">
+                    <span class="price-old">33 459₽</span>
+                    <span class="price-current">27 899 ₽</span>
+                    <span class="price-per-night">/4 часа в полете</span>
+                </div>
+                <a href="oplata.html" class="hotel-btn">Купить билет</a>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="hotels-section">
+    <h2 class="section-title">Экзотические направления</h2>
+    <div class="hotels-grid">
+        
+        
+        <div class="hotel-card">
+            <div class="hotel-image">
+                <img src="ff.png" alt="Лондон">
+                <span class="hotel-rating">⭐ 5.0</span>
+            </div>
+            <div class="hotel-info">
+                <h3>Москва → Пекин</h3>
+                <p class="hotel-location">📍PEK</p>
+                <div class="hotel-features">
+                    <span>🔑Эконном</span>
+                    <span>🍽 Питание</span>
+                </div>
+                <div class="recipe__actions">
+                            <div class="like-wrap">
+                                <button class="like"></button>
+                                <span class="like__count">805</span>
+                            </div>
+                </div>
+                <div class="hotel-price">
+                    <span class="price-old">78 500 ₽</span>
+                    <span class="price-current">64 990 ₽</span>
+                    <span class="price-per-night">/12 часов 43 минуты в полете</span>
+                </div>
+                <a href="oplata.html" class="hotel-btn">Купить билет</a>
+            </div>
+        </div>
+        
+        
+        <div class="hotel-card">
+            <div class="hotel-image">
+                <img src="tt.png" alt="Нью Йорк">
+                <span class="hotel-rating">⭐ 4.75</span>
+            </div>
+            <div class="hotel-info">
+                <h3>Москва → Токио</h3>
+                <p class="hotel-location">📍HND</p>
+                <div class="hotel-features">
+                    <span>🔑Бизнес</span>
+                    <span>🍸Бар</span>
+                    <span>🍽Питание</span>
+                </div>
+                <div class="recipe__actions">
+                            <div class="like-wrap">
+                                <button class="like"></button>
+                                <span class="like__count">9008</span>
+                            </div>
+                </div>
+                <div class="hotel-price">
+                    <span class="price-old">800 400 ₽</span>
+                    <span class="price-current">670 890₽</span>
+                    <span class="price-per-night">/ 14 часов 49 минут в полете</span>
+                </div>
+                <a href="oplata.html" class="hotel-btn">Купить билет</a>
+            </div>
+        </div>
+        
+        
+        <div class="hotel-card">
+            <div class="hotel-image">
+                <img src="dfd.png" alt="City Hotel">
+                <span class="hotel-rating">⭐ 4.9</span>
+            </div>
+            <div class="hotel-info">
+                <h3>Москва → Пхукет</h3>
+                <p class="hotel-location">📍HKT</p>
+                <div class="hotel-features">
+                    <span>🔑Эконном</span>
+                    <span>🍽 Питание</span>
+                </div>
+                <div class="recipe__actions">
+                            <div class="like-wrap">
+                                <button class="like"></button>
+                                <span class="like__count">19095</span>
+                            </div>
+                </div>
+                <div class="hotel-price">
+                    <span class="price-old">103 459₽</span>
+                    <span class="price-current">77 899 ₽</span>
+                    <span class="price-per-night">/9 часов в полете</span>
+                </div>
+                <a href="oplata.html" class="hotel-btn">Купить билет</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<section class="hotels-section">
+    <h2 class="section-title">Дешевые направления</h2>
+    <div class="hotels-grid">
+        
+        
+        <div class="hotel-card">
+            <div class="hotel-image">
+                <img src="uy.png" alt="Лондон">
+                <span class="hotel-rating">⭐ 5.0</span>
+            </div>
+            <div class="hotel-info">
+                <h3>Санкт-Петербург → Москва</h3>
+                <p class="hotel-location">📍SVO</p>
+                <div class="hotel-features">
+                    <span>🔑Эконном</span>
+                    <span>🍽 Питание</span>
+                </div>
+                <div class="recipe__actions">
+                            <div class="like-wrap">
+                                <button class="like"></button>
+                                <span class="like__count">535</span>
+                            </div>
+                </div>
+                <div class="hotel-price">
+                    <span class="price-old">12 000₽</span>
+                    <span class="price-current">6 100 ₽</span>
+                    <span class="price-per-night">/1 час 43 минуты в полете</span>
+                </div>
+                <a href="oplata.html" class="hotel-btn">Купить билет</a>
+            </div>
+        </div>
+        
+        
+        <div class="hotel-card">
+            <div class="hotel-image">
+                <img src="mi.png" alt="Нью Йорк">
+                <span class="hotel-rating">⭐ 4.75</span>
+            </div>
+            <div class="hotel-info">
+                <h3>Москва → Краснодар</h3>
+                <p class="hotel-location">📍KKR</p>
+                <div class="hotel-features">
+                    <span>🔑Эконном</span>
+                    <span>🍽 Питание</span>
+                </div>
+                <div class="recipe__actions">
+                            <div class="like-wrap">
+                                <button class="like"></button>
+                                <span class="like__count">708</span>
+                            </div>
+                </div>
+                <div class="hotel-price">
+                    <span class="price-old">8 900 ₽</span>
+                    <span class="price-current">5 200₽</span>
+                    <span class="price-per-night">/ 2 часа 49 минут в полете</span>
+                </div>
+                <a href="oplata.html" class="hotel-btn">Купить билет</a>
+            </div>
+        </div>
+        
+        
+        <div class="hotel-card">
+            <div class="hotel-image">
+                <img src="ass.png" alt="City Hotel">
+                <span class="hotel-rating">⭐ 4.9</span>
+            </div>
+            <div class="hotel-info">
+                <h3>Москва → Тюмень</h3>
+                <p class="hotel-location">📍TJM</p>
+                <div class="hotel-features">
+                    <span>🔑Эконном</span>
+                    <span>🍽 Питание</span>
+                </div>
+                <div class="recipe__actions">
+                            <div class="like-wrap">
+                                <button class="like"></button>
+                                <span class="like__count">1095</span>
+                            </div>
+                </div>
+                <div class="hotel-price">
+                    <span class="price-old">3 459₽</span>
+                    <span class="price-current">2 899 ₽</span>
+                    <span class="price-per-night">/2 часа 35 минут в полете</span>
+                </div>
+                <a href="oplata.html" class="hotel-btn">Купить билет</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<section class="hotels-section">
+    <h2 class="section-title">Дорогие направления</h2>
+    <div class="hotels-grid">
+        
+        
+        <div class="hotel-card">
+            <div class="hotel-image">
+                <img src="ff.png" alt="Лондон">
+                <span class="hotel-rating">⭐ 5.0</span>
+            </div>
+            <div class="hotel-info">
+                <h3>Москва → Пекин</h3>
+                <p class="hotel-location">📍PEK</p>
+                <div class="hotel-features">
+                    <span>🔑Первый класс</span>
+                    <span>🍸Бар</span>
+                    <span>🍽Питание</span>
+                </div>
+                <div class="recipe__actions">
+                            <div class="like-wrap">
+                                <button class="like"></button>
+                                <span class="like__count">805</span>
+                            </div>
+                </div>
+                <div class="hotel-price">
+                    <span class="price-old">1 000 500 ₽</span>
+                    <span class="price-current">980 990 ₽</span>
+                    <span class="price-per-night">/12 часов 43 минуты в полете</span>
+                </div>
+                <a href="oplata.html" class="hotel-btn">Купить билет</a>
+            </div>
+        </div>
+        
+        
+        <div class="hotel-card">
+            <div class="hotel-image">
+                <img src="db.png" alt="Нью Йорк">
+                <span class="hotel-rating">⭐ 4.75</span>
+            </div>
+            <div class="hotel-info">
+                <h3>Москва → Дубай</h3>
+                <p class="hotel-location">📍DXB</p>
+                <div class="hotel-features">
+                    <span>🔑Первый класс</span>
+                    <span>🍸Бар</span>
+                    <span>🍽Питание</span>
+                </div>
+                <div class="recipe__actions">
+                            <div class="like-wrap">
+                                <button class="like"></button>
+                                <span class="like__count">9008</span>
+                            </div>
+                </div>
+                <div class="hotel-price">
+                    <span class="price-old">1 800 400 ₽</span>
+                    <span class="price-current">1 200 890₽</span>
+                    <span class="price-per-night">/ 6 часов 49 минут в полете</span>
+                </div>
+                <a href="oplata.html" class="hotel-btn">Купить билет</a>
+            </div>
+        </div>
+        
+        
+        <div class="hotel-card">
+            <div class="hotel-image">
+                <img src="dfd.png" alt="City Hotel">
+                <span class="hotel-rating">⭐ 4.9</span>
+            </div>
+            <div class="hotel-info">
+                <h3>Москва → Пхукет</h3>
+                <p class="hotel-location">📍HKT</p>
+                <div class="hotel-features">
+                    <span>🔑Первый класс</span>
+                    <span>🍸Бар</span>
+                    <span>🍽Питание</span>
+                </div>
+                <div class="recipe__actions">
+                            <div class="like-wrap">
+                                <button class="like"></button>
+                                <span class="like__count">19095</span>
+                            </div>
+                </div>
+                <div class="hotel-price">
+                    <span class="price-old">1 003 459₽</span>
+                    <span class="price-current">987 899 ₽</span>
+                    <span class="price-per-night">/9 часов в полете</span>
+                </div>
+                <a href="oplata.html" class="hotel-btn">Купить билет</a>
+            </div>
+        </div>
+    </div>
+</section>
+ </main>
+  <div class="popup-overlay" id="popupOverlay"></div>
+  <div class="popup-window" id="popupWindow">
+    <div class="popup-header">
+      <h3>✨СКИДКА%</h3>
+      <button class="popup-close" id="closePopupBtn">&times;</button>
+    </div>
+    <div class="popup-body">
+      <p>Скидка 50% на все билеты!!!!!!!  ТОЛЬКО СЕГОДНЯ</p>
+    </div>
+    <div class="popup-footer">
+      <button id="closePopupFooterBtn">Закрыть</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+
+
+  <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>сайт</h3>
+                <p>© 2026 Все права защищены</p>
+            </div>
+            <div class="footer-section">
+                <h3>Техподдержка</h3>
+                <p>номер телефона: +79858284572</p>
+                <p>юз тг: @Roytalex</p>
+             </div>
+            <div class="footer-section">
+                <h3>Друзья FlightGo</h3>
+                <a href="https://www.aeroflot.ru/ru-ru/?utm_referrer=https%3A%2F%2Fyandex.ru%2F">Аэрофлот</a>
+
+                
+            </div>
+        </div>
+    </footer>
+
+  <script src="app.js"></script>
+  <script>
+    const overlay = document.getElementById('popupOverlay');
+    const popup = document.getElementById('popupWindow');
+    const closeBtn = document.getElementById('closePopupBtn');
+    const closeFooterBtn = document.getElementById('closePopupFooterBtn');
+
+    function openPopup() {
+        if (overlay && popup) {
+            overlay.style.display = 'block';
+            popup.style.display = 'block';
+        }
+    }
+
+    function closePopup() {
+        if (overlay && popup) {
+            overlay.style.display = 'none';
+            popup.style.display = 'none';
+        }
+    }
+
+    if (closeBtn) closeBtn.onclick = closePopup;
+    if (closeFooterBtn) closeFooterBtn.onclick = closePopup;
+    if (overlay) overlay.onclick = closePopup;
+    openPopup();
+</script>
+   <script>
+(function() {
+    const PLANE_COUNT = 20;
+    const MAX_SPEED_X = 110;
+    const MIN_SPEED_X = 40;
+    const MAX_SPEED_Y = 55;
+    const MIN_SPEED_Y = 15;
+    const MIN_SCALE = 0.45;
+    const MAX_SCALE = 0.85;
+    const EDGE_OFFSET = 250;
+    const BODY_COLOR = '#1F4A6E';
+    const WING_COLOR = '#D4E8F7';
+    const STROKE_COLOR = '#0A2A3B';
+    const WINDOW_COLOR = '#FFE0A3';
+    const canvas = document.createElement('canvas');
+    canvas.id = 'bg-airplane-canvas';
+    canvas.style.position = 'fixed';
+    canvas.style.top = '0';
+    canvas.style.left = '0';
+    canvas.style.width = '100%';
+    canvas.style.height = '100%';
+    canvas.style.display = 'block';
+    canvas.style.pointerEvents = 'none';
+    canvas.style.zIndex = '0'; 
+    canvas.style.background = 'transparent';
+    document.body.insertBefore(canvas, document.body.firstChild);
+    for (let child of document.body.children) {
+        if (child !== canvas) {
+            const computed = window.getComputedStyle(child);
+            if (computed.position === 'static') {
+                child.style.position = 'relative';
+            }
+            child.style.zIndex = '1';
+        }
+    }
+    
+    const ctx = canvas.getContext('2d');
+    let planes = [];
+    let animationId = null;
+    let lastTimestamp = null;
+    
+    function drawPlane(ctx, x, y, angle, scale) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+        ctx.scale(scale, scale);
+        
+        ctx.shadowColor = 'rgba(0,0,0,0.4)';
+        ctx.shadowBlur = 5;
+        ctx.shadowOffsetX = 1;
+        ctx.shadowOffsetY = 1;
+        
+        ctx.beginPath();
+        ctx.moveTo(20, 0);
+        ctx.quadraticCurveTo(12, -5, 3, -3.5);
+        ctx.lineTo(-12, -2);
+        ctx.lineTo(-18, 0);
+        ctx.lineTo(-12, 2);
+        ctx.lineTo(3, 3.5);
+        ctx.quadraticCurveTo(12, 5, 20, 0);
+        ctx.closePath();
+        ctx.fillStyle = BODY_COLOR;
+        ctx.fill();
+        ctx.strokeStyle = STROKE_COLOR;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        
+        ctx.beginPath();
+        ctx.moveTo(5, -2.5);
+        ctx.lineTo(-3, -12);
+        ctx.lineTo(-11, -10);
+        ctx.lineTo(-5, -2.5);
+        ctx.fillStyle = WING_COLOR;
+        ctx.fill();
+        ctx.stroke();
+        
+        ctx.beginPath();
+        ctx.moveTo(5, 2.5);
+        ctx.lineTo(-3, 12);
+        ctx.lineTo(-11, 10);
+        ctx.lineTo(-5, 2.5);
+        ctx.fill();
+        ctx.stroke();
+        
+        ctx.beginPath();
+        ctx.moveTo(-14, -1);
+        ctx.lineTo(-20, -6);
+        ctx.lineTo(-16, -1);
+        ctx.fillStyle = BODY_COLOR;
+        ctx.fill();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(-14, 1);
+        ctx.lineTo(-20, 6);
+        ctx.lineTo(-16, 1);
+        ctx.fill();
+        ctx.stroke();
+        
+        ctx.beginPath();
+        ctx.moveTo(-15, -1);
+        ctx.lineTo(-19, -7);
+        ctx.lineTo(-12, -1.5);
+        ctx.fill();
+        ctx.stroke();
+        
+        ctx.fillStyle = WINDOW_COLOR;
+        for (let i = -2; i <= 12; i += 4) {
+            ctx.beginPath();
+            ctx.arc(i, -0.7, 1.0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(i, 0.7, 1.0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+        }
+        
+        ctx.fillStyle = '#b57a47';
+        ctx.beginPath();
+        ctx.ellipse(20, 0, 2, 3, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#d4945c';
+        ctx.beginPath();
+        ctx.ellipse(22, 0, 1.2, 2, 0, 0, Math.PI * 2);
+        ctx.fill();
+        
+        ctx.shadowColor = 'transparent';
+        ctx.restore();
+    }
+    
+    function initPlanes(width, height) {
+        const arr = [];
+        for (let i = 0; i < PLANE_COUNT; i++) {
+            const x = Math.random() * (width + EDGE_OFFSET * 2) - EDGE_OFFSET;
+            const y = Math.random() * (height + EDGE_OFFSET * 2) - EDGE_OFFSET;
+            let vx = (Math.random() * (MAX_SPEED_X - MIN_SPEED_X) + MIN_SPEED_X) * (Math.random() > 0.5 ? 1 : -1);
+            let vy = (Math.random() * (MAX_SPEED_Y - MIN_SPEED_Y) + MIN_SPEED_Y) * (Math.random() > 0.5 ? 1 : -1);
+            if (Math.abs(vx) < MIN_SPEED_X) vx = vx > 0 ? MIN_SPEED_X : -MIN_SPEED_X;
+            if (Math.abs(vy) < MIN_SPEED_Y) vy = vy > 0 ? MIN_SPEED_Y : -MIN_SPEED_Y;
+            const scale = MIN_SCALE + Math.random() * (MAX_SCALE - MIN_SCALE);
+            arr.push({ x, y, vx, vy, scale });
+        }
+        return arr;
+    }
+    
+    function updatePlanes(deltaSec, w, h) {
+        for (let p of planes) {
+            p.x += p.vx * deltaSec;
+            p.y += p.vy * deltaSec;
+            if (p.x < -EDGE_OFFSET) p.x = w + EDGE_OFFSET;
+            if (p.x > w + EDGE_OFFSET) p.x = -EDGE_OFFSET;
+            if (p.y < -EDGE_OFFSET) p.y = h + EDGE_OFFSET;
+            if (p.y > h + EDGE_OFFSET) p.y = -EDGE_OFFSET;
+        }
+    }
+    
+    function drawAll() {
+        const w = canvas.width;
+        const h = canvas.height;
+        if (w === 0 || h === 0) return;
+        ctx.clearRect(0, 0, w, h);
+        for (let p of planes) {
+            const angle = Math.atan2(p.vy, p.vx);
+            drawPlane(ctx, p.x, p.y, angle, p.scale);
+        }
+    }
+    
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        planes = initPlanes(canvas.width, canvas.height);
+        drawAll();
+    }
+    
+    function animate(nowMs) {
+        if (!lastTimestamp) {
+            lastTimestamp = nowMs;
+            requestAnimationFrame(animate);
+            return;
+        }
+        let delta = Math.min(0.05, (nowMs - lastTimestamp) / 1000);
+        if (delta <= 0) {
+            lastTimestamp = nowMs;
+            requestAnimationFrame(animate);
+            return;
+        }
+        lastTimestamp = nowMs;
+        const w = canvas.width;
+        const h = canvas.height;
+        if (w > 0 && h > 0) {
+            updatePlanes(delta, w, h);
+            drawAll();
+        }
+        animationId = requestAnimationFrame(animate);
+    }
+    
+    function start() {
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        animationId = requestAnimationFrame(animate);
+    }
+    
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', start);
+    } else {
+        start();
+    }
+})();
+</script>
+</body>
+
+</html>
